@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GeFuture 5090 Ultra High Performance</title>
+
+<style>
+:root{
+  --bg:#05060a;
+  --card:rgba(15,18,35,.75);
+  --neon:#00f6ff;
+  --purple:#b300ff;
+  --green:#00ff9d;
+  --text:#eaf1ff;
+  --muted:#9fb0cc;
+  --border:rgba(255,255,255,.15);
+}
+
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  font-family:Segoe UI, Arial, sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(0,246,255,.15), transparent 40%),
+    radial-gradient(circle at bottom right, rgba(179,0,255,.15), transparent 45%),
+    #05060a;
+  color:var(--text);
+}
+
+/* Hintergrund Grid */
+.grid{
+  position:fixed;
+  inset:-50%;
+  background:
+    linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+  background-size:50px 50px;
+  transform:rotate(10deg);
+  animation:gridMove 20s linear infinite;
+  z-index:-1;
+}
+@keyframes gridMove{
+  to{transform:translate(100px,100px) rotate(10deg);}
+}
+
+/* Header */
+header{
+  position:sticky;
+  top:0;
+  background:rgba(5,6,15,.8);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);
+  z-index:10;
+}
+.header-inner{
+  max-width:1100px;
+  margin:auto;
+  padding:14px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.logo{
+  font-weight:800;
+  letter-spacing:.5px;
+  color:var(--neon);
+}
+
+/* Buttons */
+.btn{
+  padding:12px 18px;
+  border-radius:14px;
+  border:1px solid var(--border);
+  background:linear-gradient(180deg, rgba(0,246,255,.2), rgba(179,0,255,.1));
+  color:var(--text);
+  cursor:pointer;
+  font-weight:600;
+  transition:.25s;
+}
+.btn:hover{
+  box-shadow:0 0 20px rgba(0,246,255,.4);
+  transform:translateY(-2px);
+}
+.btn.primary{
+  border-color:var(--green);
+  background:linear-gradient(180deg, rgba(0,255,157,.35), rgba(0,246,255,.15));
+}
+
+/* Popup */
+.overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.65);
+  backdrop-filter:blur(12px);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:50;
+}
+.modal{
+  max-width:750px;
+  width:100%;
+  background:linear-gradient(180deg, rgba(20,25,55,.9), rgba(15,18,40,.85));
+  border-radius:28px;
+  border:1px solid var(--border);
+  padding:30px;
+  box-shadow:0 0 40px rgba(0,246,255,.35);
+  position:relative;
+  animation:pop .4s ease;
+}
+@keyframes pop{
+  from{transform:scale(.85);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+.close{
+  position:absolute;
+  top:16px;
+  right:18px;
+  font-size:20px;
+  cursor:pointer;
+  color:var(--muted);
+}
+
+/* Main */
+main{
+  max-width:1100px;
+  margin:60px auto;
+  padding:0 20px;
+}
+.card{
+  background:var(--card);
+  border-radius:28px;
+  border:1px solid var(--border);
+  padding:26px;
+  box-shadow:0 0 30px rgba(0,0,0,.4);
+}
+
+/* Produkt */
+.product{
+  display:grid;
+  grid-template-columns:1fr 1.1fr;
+  gap:30px;
+}
+@media(max-width:900px){
+  .product{grid-template-columns:1fr;}
+}
+.product-img{
+  position:relative;
+  border-radius:24px;
+  overflow:hidden;
+  border:1px solid var(--neon);
+  box-shadow:0 0 25px rgba(0,246,255,.4);
+}
+.product-img img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  animation:glow 4s ease-in-out infinite;
+}
+@keyframes glow{
+  50%{filter:drop-shadow(0 0 18px var(--neon));}
+}
+.badge{
+  position:absolute;
+  top:16px;
+  left:16px;
+  padding:8px 14px;
+  border-radius:999px;
+  background:rgba(0,0,0,.6);
+  border:1px solid var(--border);
+  font-weight:700;
+}
+
+/* Text */
+h1{margin-top:0;}
+.price{
+  font-size:2.2rem;
+  color:var(--green);
+  margin:20px 0;
+}
+.features{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+.feature{
+  padding:10px 14px;
+  border-radius:999px;
+  background:rgba(255,255,255,.05);
+  border:1px solid var(--border);
+  font-size:.95rem;
+}
+
+/* Footer */
+footer{
+  text-align:center;
+  padding:30px;
+  color:var(--muted);
+}
+</style>
+</head>
+
+<body>
+<div class="grid"></div>
+
+<!-- POPUP -->
+<div class="overlay" id="popup">
+  <div class="modal">
+    <div class="close" onclick="closePopup()">✕</div>
+    <h1>Die beste Grafikkarte,<br>die je gebaut wurde.</h1>
+    <p>
+      Maximale Leistung ohne Kompromisse.<br>
+      <b>GeFuture 5090 Ultra High Performance</b><br>
+      24/7 Notfall-Kundendienst inklusive.
+    </p>
+    <button class="btn primary" onclick="goProduct()">Zum Produkt 🚀</button>
+  </div>
+</div>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">GeFuture 5090</div>
+    <button class="btn" onclick="scrollToProduct()">Produkt ansehen</button>
+  </div>
+</header>
+
+<main id="product">
+  <div class="card">
+    <div class="product">
+      <div class="product-img">
+        <div class="badge">ULTRA PERFORMANCE</div>
+
+        <!-- ✅ DEIN BILD IST HIER BEREITS RICHTIG EINGEBAUT -->
+        <img src="grafikkarte.png" alt="GeFuture 5090 Ultra High Performance">
+
+      </div>
+
+      <div>
+        <h1>GeFuture 5090 Ultra High Performance</h1>
+        <p style="color:var(--muted);font-size:1.05rem;">
+          Die ultimative High-End-Grafikkarte für Gaming, Streaming und professionelle Workloads.
+          Entwickelt für maximale Performance – ohne Kompromisse.
+        </p>
+
+        <div class="price">1.800,00 €</div>
+
+        <div class="features">
+          <div class="feature">Extreme Gaming Performance</div>
+          <div class="feature">4K / Raytracing Ready</div>
+          <div class="feature">Ideal für Creator & Streaming</div>
+          <div class="feature">24/7 Premium-Kundendienst</div>
+        </div>
+
+        <div style="margin-top:28px;">
+          <button class="btn primary">Jetzt kaufen</button>
+          <button class="btn">Mehr erfahren</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  © GeFuture 5090 – Ultra High Performance
+</footer>
+
+<script>
+function closePopup(){
+  document.getElementById("popup").style.display="none";
+}
+function goProduct(){
+  closePopup();
+  document.getElementById("product").scrollIntoView({behavior:"smooth"});
+}
+function scrollToProduct(){
+  document.getElementById("product").scrollIntoView({behavior:"smooth"});
+}
+</script>
+
+</body>
+</html>
